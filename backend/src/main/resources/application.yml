@@ -1,0 +1,41 @@
+server:
+  port: 8080
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: social-platform
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/social_platform?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Taipei&characterEncoding=utf8}
+    username: ${DB_USERNAME:social_user}
+    password: ${DB_PASSWORD:social_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+  jackson:
+    time-zone: Asia/Taipei
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+
+app:
+  jwt:
+    issuer: ${JWT_ISSUER:social-platform}
+    secret-base64: ${JWT_SECRET_BASE64:kjv4xs2lPVeNDu3XnMgAiHH6UQ4hQeejEoq7y9J/Kew=}
+    ttl: ${JWT_TTL:PT2H}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8088}
